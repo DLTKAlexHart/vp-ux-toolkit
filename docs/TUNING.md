@@ -1,6 +1,7 @@
 # Tuning log
 
 Measurements taken from the live product DOM (computed styles), not eyeballed.
+These are spot checks on one live screen. For stylesheet-wide and cross-page measurements, with a label on how consistent each value is, see `Foundations/reference/index.html`.
 Environment: vantagepointqe3 / Vantagepoint 2026.4, Firms hub record, 09/02/2026.
 
 ## Verified against live product (09/02/2026)

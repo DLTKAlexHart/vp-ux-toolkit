@@ -21,6 +21,12 @@ Key facts:
 - `js/vp-nav.js` is optional vanilla JS only — no framework, no build step
 - All agent guides (CLAUDE.md, AGENTS.md, .cursor/rules/vp-kit.mdc, docs/COMPONENTS.md) are in sync
 
+## Foundations added (2026-12-14)
+
+`Foundations/` holds the audit of what the built product defines and renders (colour, type, spacing,
+sizing, shape, elevation, layering, motion, focus), a generated reference page, and the pipeline that
+regenerates it. Agents: see the "Values with no token" section of CLAUDE.md. Humans: `Foundations/README.md`.
+
 ## Next up
 
 - Pinned nav menu (expanded state): verify the full item list and "Unpin Menu" header against the live product pinned view — screenshots captured, deeper pass pending

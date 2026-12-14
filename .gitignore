@@ -15,6 +15,10 @@ node_modules/
 styles*.min.css
 *.min.css.map
 
+# saved Vantagepoint pages used as audit inputs (hundreds of MB) — never commit; see Foundations/audit/README.md
+vp-examples/
+*_files/
+
 # local scratch
 *.log
 tmp/

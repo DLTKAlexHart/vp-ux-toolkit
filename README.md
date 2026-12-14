@@ -36,6 +36,7 @@ agentic IDE. No build step, no frameworks, no npm.
 | `docs/COMPONENTS.md` | Copy-paste markup reference (what agents read). |
 | `CLAUDE.md` / `AGENTS.md` / `.cursor/rules/` | Agent guidance. |
 | `scripts/extract-tokens.py` | Regenerates `vp-tokens.css` from a fresh product stylesheet. |
+| `Foundations/` | **What Vantagepoint actually does** for colour, type, spacing, sizing, shape, elevation, layering, motion and focus, with every value labelled by where it came from. Open `Foundations/reference/index.html`. Also holds the audit pipeline that regenerates it. |
 
 ## Why this exists
 
@@ -56,6 +57,10 @@ so they're easy for designers and AI agents to compose.
 
 Component *recipes* (sizes, layouts) live in the other CSS files and only need
 touching when the product visually changes.
+
+To re-measure everything else (type, spacing, sizing, shape, motion), not just tokens,
+see `Foundations/audit/README.md`. It needs Node 22, Chrome and saved product pages;
+the kit itself still needs none of that.
 
 ## Fonts
 

@@ -35,5 +35,9 @@ alwaysApply: true
   records to show in this grid."; dashboard widgets (`.vp-widget`) sit inside
   `.vp-dash-card__body` with a gray header, optional circled toolbar, and fixed
   or zebra grid. Pattern-to-class map: docs/COMPONENTS.md.
+- For values with no token (spacing, type sizes, control heights) check
+  `Foundations/reference/index.html` first: use a Token, else the Widespread value;
+  if it is Mixed or Not defined, say so rather than guessing. It is input to
+  design decisions, not an official spec. Never hand-edit `Foundations/reference/`.
 
 Full agent guide: `CLAUDE.md`. Component reference: `docs/COMPONENTS.md`.

@@ -113,6 +113,16 @@ what customers actually see today.
 - Theme: `data-vp-theme-toggle`.
 For anything beyond this, write minimal vanilla JS in the page.
 
+## Values with no token (spacing, type sizes, control heights)
+
+Only colour, font families and a few shell sizes are real tokens. For anything else, check the foundations
+reference before choosing a value: `Foundations/reference/index.html` (machine-readable: `Foundations/reference/data.json`).
+Use a Token if one exists, otherwise the **Widespread** value. If the entry is **Mixed** or **Not defined**, say so
+instead of presenting a guess as Vantagepoint's standard. The reference describes what the product does, as input to
+design decisions; it is not an official Deltek specification. Don't hand-edit the generated files in
+`Foundations/reference/` or the two generated theme docs in `Foundations/analysis/`; to refresh them, follow
+`Foundations/audit/README.md`.
+
 ## Regenerating tokens from a fresh product build
 
 `python3 scripts/extract-tokens.py path/to/styles<date>.min.css`

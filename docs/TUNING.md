@@ -13,7 +13,7 @@ Environment: vantagepointqe3 / Vantagepoint 2026.4, Firms hub record, 09/02/2026
 | Record action buttons (Dela/Other Actions) | h 32px, font 12px, pad 0 10px, radius 8px, border #3A70A6 | ✅ `.vp-btn` |
 | Dela Actions | gradient `119deg #8A33C2 → #423FE2`, white text | ✅ `.vp-btn--dela` |
 | `+ New [record]` (hub toolbar) | font 14px, pad 10px 14px (h ≈ 40–42) | ✅ `.vp-btn--add` |
-| Tabs | h 24px, font 12px, pad 0 8px, radius 4px, **uppercase**, active bg #4C92D9 | ✅ `.vp-tab` (uppercase+letter-spacing added 09/10) |
+| Tabs | h 24px, font 12px, pad 0 8px, radius 4px, **uppercase**, active bg #2A78C6 | ✅ `.vp-tab` (uppercase+letter-spacing added 09/10) |
 | Record name | 22px / 500 / #555 | ✅ |
 | Last-modified line | 13px / 500 / #555 | ✅ |
 | Field group labels / grid headers | 13px / 600 / #4d4d4d | ✅ |
@@ -124,7 +124,7 @@ Notes: Filter row inputs in the product have an operator dropdown (33px wide) to
 | Nav item width | 42px | ✅ updated from 40px |
 | Nav item height | 32px | ✅ updated from 40px |
 | Nav item border-radius | 8px | ✅ |
-| Nav item selected bg | `rgb(76, 146, 217)` = `#4C92D9` | ✅ primary blue token |
+| Nav item selected bg | `rgb(42, 120, 198)` = `#2A78C6` | ✅ primary blue token |
 | Nav item selected icon | `rgb(255, 255, 255)` white | ✅ |
 | Nav icon type | Harmony font glyphs (`vp-hicon`) on **all pages**, not SVG sprite | ✅ updated all templates |
 | Nav item order | Expand `»` · divider · Search · Favorites · My Stuff · Dashboards · Hubs · Resource Management · Proposals · Billing · Transaction Center · Cash Management · Accounting · Asset Management · General Ledger · Payroll · Purchasing · Utilities · Settings | ✅ updated all templates |

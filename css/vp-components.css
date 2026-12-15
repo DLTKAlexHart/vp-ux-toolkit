@@ -7,7 +7,7 @@
 
 /* --------------------------------------------------------------------------
    Buttons
-   Product: pill-ish 8px radius, primary #4C92D9, secondary white w/ blue
+   Product: pill-ish 8px radius, primary #2A78C6, secondary white w/ blue
    border (#3A70A6 text/border), hover #EAEFF5.
    -------------------------------------------------------------------------- */
 /* measured from live product 09/2026: h32, 12px font, pad 0 10px, r8 */
@@ -178,7 +178,7 @@
 .vp-field textarea:hover { border-color: var(--color-field-border-hover); }
 .vp-field input:focus,
 .vp-field select:focus,
-.vp-field textarea:focus { border-color: var(--color-element-border-selected, #4C92D9); }
+.vp-field textarea:focus { border-color: var(--color-element-border-selected, #2A78C6); }
 
 .vp-field.is-edited input,
 .vp-field.is-edited select,
@@ -821,16 +821,21 @@
   height: 40px;
   flex: none;
   padding: 0 12px;
-  background: var(--color-dialog-header-bg);
-  border-bottom: 1px solid var(--color-dialog-header-border);
+  background: var(--color-button-bg-primary);
   border-radius: 4px 4px 0 0;
 }
 .vp-dialog__title {
-  font-size: 1.8rem;    /* measured: 18px/600 #555 */
+  font-size: 1.8rem;
   font-weight: 600;
-  color: #555555;
+  color: #ffffff;
 }
 .vp-dialog__close { margin-left: auto; }
+.vp-dialog__header .vp-btn--icon {
+  color: #ffffff;
+}
+.vp-dialog__header .vp-btn--icon:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
 .vp-dialog__body {
   padding: 18px;
   overflow-y: auto;

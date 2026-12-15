@@ -82,7 +82,7 @@ what customers actually see today.
 
 ## Key visual facts (measured from the live product — see docs/TUNING.md)
 
-- Primary blue `#4C92D9` (`--color-button-bg-primary`), secondary buttons are white
+- Primary blue `#2A78C6` (`--color-button-bg-primary`), secondary buttons are white
   with `#3A70A6` text/border. Action buttons: 32px tall, 12px font, 0 10px padding,
   8px radius. The hub-toolbar `+ New` button is larger (14px font, 10px/14px padding).
 - Dela Actions button: gradient `119deg #8A33C2 → #423FE2`, white text (`.vp-btn--dela`).

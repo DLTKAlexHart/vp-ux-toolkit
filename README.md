@@ -23,7 +23,7 @@ agentic IDE. No build step, no frameworks, no npm.
 
 | Path | What it is |
 |---|---|
-| `css/vp-tokens.css` | **Design tokens extracted from the real product CSS** — 409 core tokens (light) + full dark theme. Generated, don't hand-edit. |
+| `css/vp-tokens.css` | **Design tokens extracted from the real product CSS** — 406 core tokens and 684 icon glyph codepoints (light), plus 305 dark overrides and a `data-theme="system"` mode, resolved from the product's `body` + `body.harmony` cascade. Generated, don't hand-edit. |
 | `css/vp-base.css` | Reset, typography (1rem = 10px, Lexend), utilities. |
 | `css/vp-shell.css` | App shell: 44px banner, 52px nav rail, flyout, page header. |
 | `css/vp-components.css` | Buttons, fields, tabs, grids, dialogs, statuses, menus… |
@@ -64,8 +64,9 @@ the kit itself still needs none of that.
 
 ## Fonts
 
-Templates load **Lexend** (the product's UI font) from Google Fonts, with the
-product's fallback stack (`tahoma, calibri, trebuchet ms`) when offline.
+**Lexend** (the product's UI font) is bundled in `fonts/Lexend-Variable.woff2` and
+loaded by `css/vp-base.css`, so pages render with the product's metrics offline; the
+product's fallback stack (`tahoma, calibri, trebuchet ms`) applies if it fails to load.
 The **Harmony and Vantagepoint icon fonts** are bundled in `fonts/` and loaded
 by `css/vp-hicons.css`. The dashboard shell uses these font glyphs
 (`<i class="vp-hicon vp-hicon--NAME">`) for nav and rail icons. Hub-page

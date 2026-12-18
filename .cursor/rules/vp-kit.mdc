@@ -12,8 +12,14 @@ alwaysApply: true
   `css/vp-shell.css`, `css/vp-components.css`, `css/vp-hicons.css`, then
   `js/vp-icons.js` and `js/vp-kit.js` with `defer`. Dashboard pages may also
   add `js/vp-nav.js` (renders nav from arrays).
-- Never hardcode colors, radii, or fonts — use `var(--…)` tokens from
-  `css/vp-tokens.css`. They are extracted from the real product and are ground truth.
+- Never hardcode colors, fonts or shadows — use `var(--…)` tokens from
+  `css/vp-tokens.css` (`--shadow-dialog`, `--shadow-popup`, …). They are extracted
+  from the real product and are ground truth. Radii, spacing, type sizes and
+  heights are NOT product tokens (only `--border-radius-button` is): use the literal
+  values from CLAUDE.md / the Foundations reference; don't invent `--border-radius-*`.
+- Line heights are fixed pixels (14/20 body, 12/16 buttons, 13/16 labels, 18/20
+  titles). Field labels are 13px/700 and sit directly on the input (no gap).
+  Lexend is bundled in `fonts/` — no Google Fonts link.
 - Start new pages by copying the closest file in `templates/` (hub-record,
   list-view, settings-form, dashboard-shell) and keep the shell (banner + nav rail).
 - Use the markup patterns from `docs/COMPONENTS.md` / `components.html`

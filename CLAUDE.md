@@ -92,6 +92,9 @@ what customers actually see today.
   8px padding, 8px radius. Record-header and action-bar actions: 32px, 12px/13px,
   0 10px padding. The hub-toolbar `+ New` button is 42px tall (14px/18px/500, 0 14px).
   Grid toolbar actions are `.vp-pill` (23px, radius 12).
+- Primary blue `#2A78C6` (`--color-button-bg-primary`), secondary buttons are white
+  with `#3A70A6` text/border. Action buttons: 32px tall, 12px font, 0 10px padding,
+  8px radius. The hub-toolbar `+ New` button is larger (14px font, 10px/14px padding).
 - Dela Actions button: gradient `119deg #8A33C2 → #423FE2`, white text (`.vp-btn--dela`).
 - Tabs: 24px tall, 12px font, 0 8px padding, 4px radius; selected = solid blue pill.
 - Record name: 22px/26px/500 `#555`; last-modified line 13px/500. **Field labels are

@@ -79,7 +79,7 @@
   height: 30px;
   padding: 0 10px;
   border: 1px solid var(--color-app-nav-field-border);
-  border-radius: 15px;
+  border-radius: 9999px;   /* full pill (30px tall) */
   background: var(--color-field-bg);
   color: var(--color-banner-text);
 }
@@ -129,7 +129,7 @@
   width: 32px;
   height: 32px;
   border: 0;
-  border-radius: var(--border-radius-icon, 8px);
+  border-radius: 8px;
   background: transparent;
   color: var(--color-banner-text);
   cursor: pointer;
@@ -189,12 +189,13 @@
   width: 42px;
   height: 32px;
   border: 0;
-  border-radius: var(--border-radius-icon-bar, 12px);
+  border-radius: 8px;   /* Foundations: nav item 8px (2,109 elements, 57 pages) */
   background: transparent;
   color: var(--color-nav-menu-item-icon);
   cursor: pointer;
 }
 .vp-nav__item:hover { background: var(--color-nav-menu-item-bg-hover); }
+.vp-nav__item:focus-visible { outline: 2px solid var(--color-element-border-selected); outline-offset: -2px; }
 .vp-nav__item.is-selected {
   background: var(--color-nav-menu-item-bg-selected);
   color: var(--color-nav-menu-item-selected);
@@ -227,7 +228,7 @@
   width: 250px;
   background: var(--color-nav-menu-bg);
   border-radius: 0 12px 12px 0;
-  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-nav-toolbar);   /* product: .main-navigation-menu */
   padding: 10px 12px;
   overflow-y: auto;
   z-index: 15;
@@ -266,10 +267,11 @@
   height: 30px;
   padding: 0 8px;
   border: 0;
-  border-radius: var(--border-radius-icon, 8px);
+  border-radius: 8px;
   background: transparent;
   color: var(--color-nav-menu-item-text);
   font-size: 1.2rem;
+  line-height: 2rem;   /* Foundations: menu item 12px/20px/400 */
   font-family: inherit;
   text-align: left;
   cursor: pointer;
@@ -312,7 +314,7 @@
   width: 34px;
   height: 34px;
   border: 0;
-  border-radius: var(--border-radius-icon, 8px);
+  border-radius: 8px;
   background: transparent;
   color: var(--color-nav-menu-item-icon);
   cursor: pointer;
@@ -355,6 +357,7 @@
 }
 .vp-hub-toolbar__module {
   font-size: var(--font-size-application-header, 1.8rem);
+  line-height: var(--line-height-application-header, 2rem);
   font-weight: 600;
   color: var(--color-application-header-text, #5A6170);
   white-space: nowrap;
@@ -439,8 +442,9 @@
    actions right-aligned (Dela Actions ✦ / Add Touchpoint / Other Actions ∨).
    Does not scroll with tab content.
    -------------------------------------------------------------------------- */
-/* The record card: white surface with the product's blue top line and rounded
-   top corners; wraps Record Header + Tab Bar + record body. (measured 09/2026) */
+/* The record card = the product's workspace card (.application-content.core-section):
+   white surface, 6px blue top line, 22px top radius, no shadow (Foundations §6.1,
+   Widespread on all 57 pages); wraps Record Header + Tab Bar + record body. */
 .vp-record-card {
   display: flex;
   flex-direction: column;
@@ -448,9 +452,8 @@
   min-height: 0;
   margin: 6px 8px 0;
   background: var(--color-base-bg);
-  border-top: 2px solid var(--color-application-top-line);
-  border-radius: 8px 8px 0 0;
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.08);
+  border-top: 6px solid var(--color-application-top-line);
+  border-radius: 22px 22px 0 0;
   overflow: hidden;
 }
 
@@ -474,19 +477,21 @@
   cursor: pointer;
 }
 .vp-record-header__name {
-  font-size: 2.2rem;    /* measured: 22px/500 #555 */
-  line-height: 1.3;
+  font-size: 2.2rem;    /* Foundations: 22px/26px/500 */
+  line-height: 2.6rem;
   font-weight: 500;
   color: var(--color-title-header-text, #555555);
 }
 .vp-record-header__id {
   font-size: 1.5rem;
+  line-height: 1.8rem;
   font-weight: 500;
   color: var(--color-title-subheader-text, #555555);
   margin-top: 2px;
 }
 .vp-record-header__modified {
   font-size: 1.3rem;    /* measured: 13px/500 #555 */
+  line-height: 1.6rem;
   font-weight: 500;
   color: var(--color-title-secondary-subheader-text, #555555);
   margin-top: 2px;
@@ -517,13 +522,13 @@
   overflow-y: auto;
   padding-bottom: 16px;
 }
-/* measured: 150×150 image, 20px radius (--border-radius-hub-image), centered */
+/* measured: 150×150 image, 20px radius, centered */
 .vp-record-sidebar__image {
   position: relative;
   width: 150px;
   height: 150px;
   margin: 16px auto 10px;
-  border-radius: var(--border-radius-hub-image, 20px);
+  border-radius: 20px;
   overflow: hidden;
   background: var(--color-application-header-bg);
   display: grid;
@@ -633,7 +638,7 @@
 .vp-panel {
   background: var(--color-base-bg);
   border: 1px solid var(--color-app-nav-border);
-  border-radius: var(--border-radius-tile, 8px);
+  border-radius: 8px;
   padding: 16px;
 }
 .vp-panel__header {
@@ -673,8 +678,11 @@
   margin-top: 12px;
   border: 0;
   background: var(--color-nav-menu-bg);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
 }
+/* product shadows: main navigation menu = --shadow-nav-toolbar; context
+   toolbar (right-hand utility rail) = --shadow-side-toolbar */
+.vp-nav--floating { box-shadow: var(--shadow-nav-toolbar); }
+.vp-utility-rail--floating { box-shadow: var(--shadow-side-toolbar); }
 .vp-nav--floating { margin-left: 4px; border-radius: 12px; padding: 10px 0; }
 .vp-nav--floating .vp-nav__bottom { margin-top: 0; }
 .vp-nav--floating .vp-nav__item.is-selected { color: #fff; }
@@ -684,18 +692,18 @@
 .vp-utility-rail--floating { margin-top: 86px; margin-right: 0; width: 50px; border-radius: 12px 0 0 12px; padding: 12px 0; }
 .vp-utility-rail--floating .vp-utility-rail__item { width: 40px; height: 40px; }
 .vp-utility-rail--floating .vp-utility-rail__item--dela { background: transparent; color: var(--color-nav-menu-item-icon); font-size: 1.8rem; }
-.vp-utility-rail--floating .vp-badge-dot { background: #d9261c; width: 6px; height: 6px; top: 7px; right: 9px; border: 0; }
+.vp-utility-rail--floating .vp-badge-dot { background: var(--color-context-toolbar-action-icon-badge); width: 6px; height: 6px; top: 7px; right: 9px; border: 0; }
 .vp-utility-rail--floating .vp-icon { width: 24px; height: 24px; }
 .vp-utility-rail--floating .vp-hicon { font-size: 2.4rem; }
 .vp-utility-rail--floating .vp-dela { font-size: 2.6rem; }
 
-/* Dashboard card: solid 6px top line in the primary blue following the large corners */
+/* Dashboard card = workspace card: solid 6px top line in the primary blue, 22px top corners */
 .vp-dash-card {
   flex: 1;
   min-height: 0;
   margin: 0 16px;
   border-top: 6px solid var(--color-application-top-line);
-  border-radius: 32px 32px 0 0;
+  border-radius: 22px 22px 0 0;
   background: var(--color-page-bg);
   overflow: auto;
 }
@@ -707,9 +715,9 @@
   align-items: center;
   justify-content: space-between;
   flex: none;
-  min-height: 64px;
+  min-height: 66px;   /* Foundations: .application-header 66px */
   padding: 0 32px 0 34px;
 }
-.vp-app-header__title { font-size: var(--font-size-application-header); font-weight: 600; color: var(--color-application-header-text, #5A6170); }
+.vp-app-header__title { font-size: var(--font-size-application-header); line-height: var(--line-height-application-header); font-weight: 600; color: var(--color-application-header-text, #5A6170); }
 .vp-app-header__actions { display: flex; align-items: center; gap: 8px; font-size: 1.3rem; font-weight: 500; }
 .vp-app-header__actions .vp-toggle { gap: 8px; }

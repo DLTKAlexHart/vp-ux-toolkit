@@ -1,8 +1,20 @@
 /* ==========================================================================
    vp-base.css — reset, typography, and page scaffolding
    Matches the built Vantagepoint product: html { font-size: 62.5% } so
-   1rem = 10px. Body text is 1.4rem (14px) in var(--font-base) (Lexend).
+   1rem = 10px. Body text is 14px / 20px in var(--font-base) (Lexend).
+   Line heights are FIXED PIXELS, as in the product (Foundations §3.4), not
+   ratios: 14/20 body, 12/16 controls, 13/16 labels, 18/20 titles.
    ========================================================================== */
+
+/* Lexend, bundled so mockups render with the product's real metrics offline
+   (the product's own file is a variable TTF; this is the same family). */
+@font-face {
+  font-family: "Lexend";
+  src: url("../fonts/Lexend-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 *,
 *::before,
@@ -20,23 +32,24 @@ body {
   height: 100%;
   font-family: var(--font-base);
   font-size: 1.4rem;
-  line-height: 1.4;
+  line-height: 2rem;
   color: var(--color-base-text);
   background-color: var(--color-page-bg);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Lexend — loaded from Google Fonts in the templates. If offline, the
-   product fallback stack (tahoma, calibri, trebuchet ms) still applies. */
+/* Lexend comes from fonts/Lexend-Variable.woff2 (see @font-face above). If it
+   fails to load, the product fallback stack (tahoma, calibri, trebuchet ms)
+   applies. */
 
 h1, h2, h3, h4, p {
   margin: 0;
 }
 
 h1 { font-size: var(--font-size-application-header, 1.8rem); line-height: var(--line-height-application-header, 2rem); font-weight: 600; }
-h2 { font-size: 1.6rem; font-weight: 600; }
-h3 { font-size: 1.4rem; font-weight: 600; }
-h4 { font-size: 1.3rem; font-weight: 600; }
+h2 { font-size: 1.6rem; line-height: 1.6rem; font-weight: 600; } /* grid card title: 16/16/600 */
+h3 { font-size: 1.4rem; line-height: 2rem; font-weight: 600; }
+h4 { font-size: 1.3rem; line-height: 1.6rem; font-weight: 600; }
 
 a {
   color: var(--color-link-text);
@@ -63,8 +76,8 @@ img, svg { max-width: 100%; }
 /* --- scrollbars (product-style slim scrollbars) --- */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-scrollbar, #c1c1c1);
-  border-radius: var(--border-radius-thumb, 2px);
+  background: var(--scrollbar-handle-bg);
+  border-radius: 2px;
   border: 2px solid transparent;
   background-clip: content-box;
 }

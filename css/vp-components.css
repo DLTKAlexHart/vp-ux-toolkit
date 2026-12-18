@@ -1,23 +1,28 @@
 /* ==========================================================================
    vp-components.css — curated Vantagepoint component recipes
    Clean, semantic `vp-` classes whose rendered output matches the built
-   product. All colors/radii/sizes come from vp-tokens.css (extracted from
-   the real product CSS). Markup examples live in components.html.
+   product. Colours, fonts and shadows come from vp-tokens.css (extracted from
+   the real product CSS). Radii, spacing, type sizes and heights are NOT product
+   tokens (only --border-radius-button is): they are literal values taken from
+   the Foundations audit (Foundations/reference/index.html). Anything the product
+   does not do is marked KIT-ONLY. Markup examples live in components.html.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
    Buttons
-   Product: pill-ish 8px radius, primary #4C92D9, secondary white w/ blue
-   border (#3A70A6 text/border), hover #EAEFF5.
+   Product: 8px radius, primary #4C92D9, secondary white w/ blue border
+   (#3A70A6 text/border), hover #EAEFF5.
+   Standard `.btn` (Foundations: Widespread, 95% of 44 buttons on 17 pages):
+   32px tall, 12px/16px/400, padding 8, radius 8. Record-header and action-bar
+   actions are a second family: 32px, 12px/13px, padding 0 10 (see below).
    -------------------------------------------------------------------------- */
-/* measured from live product 09/2026: h32, 12px font, pad 0 10px, r8 */
 .vp-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   height: 32px;
-  padding: 0 10px;
+  padding: 0 8px;
   border: 1px solid var(--color-button-border);
   border-radius: var(--border-radius-button);
   background: var(--color-button-bg);
@@ -25,7 +30,7 @@
   font-family: var(--font-base);
   font-size: 1.2rem;
   font-weight: 400;
-  line-height: 1;
+  line-height: 1.6rem;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -72,7 +77,9 @@
   color: var(--color-icon);
 }
 .vp-btn--icon:hover { background: var(--color-button-bg-hover); }
-.vp-btn--sm { height: 26px; padding: 0 10px; font-size: 1.3rem; }
+/* KIT-ONLY size: the product has no 26px button (its heights are 23, 24/25, 28,
+   32, 42). Kept for mockup convenience; prefer plain .vp-btn or --mini. */
+.vp-btn--sm { height: 26px; padding: 0 10px; font-size: 1.3rem; line-height: 1.6rem; }
 
 /* Dela Actions ✦ — AI action menu button (Record Header, Pattern 3).
    Uses the real product Dela gradient token. */
@@ -88,10 +95,13 @@
   background: var(--color-app-add-action-bg);
   border-color: var(--color-app-add-action-border);
   color: var(--color-app-add-action-text);
-  /* measured: the hub-toolbar create button is larger than action buttons */
-  height: auto;
-  padding: 10px 14px;
+  /* page add ("+ New Project"): 42px, 14px/18px/500, padding 10 14
+     (Foundations: Consistent, limited evidence — 2 pages) */
+  height: 42px;
+  padding: 0 14px;
   font-size: 1.4rem;
+  line-height: 1.8rem;
+  font-weight: 500;
 }
 .vp-btn--add:hover {
   background: var(--color-app-add-action-bg-hover);
@@ -110,6 +120,13 @@
   padding: 8px 16px;
   background: var(--color-page-header-bg);
   border-bottom: 1px solid var(--color-app-nav-border);
+}
+/* Record-header and action-bar actions (.action-popup / .action-text): 32px,
+   12px/13px, padding 0 10, radius 8 (Foundations: Widespread, 35 on 6 pages) */
+.vp-action-bar .vp-btn,
+.vp-record-header__actions .vp-btn {
+  padding: 0 10px;
+  line-height: 1.3rem;
 }
 .vp-action-bar .vp-btn {
   border-color: var(--color-action-menu-item-border);
@@ -132,17 +149,22 @@
 
 /* --------------------------------------------------------------------------
    Form fields
-   Product: 28px inputs, 1px #b4b4b4 border, 4px radius, label above in
-   1.2rem #4d4d4d. Edited fields get a blue tint, invalid a yellow tint.
+   Product: 28px inputs (14px/16px, padding 0 6), 1px #b4b4b4 border, 4px
+   radius. The label sits directly on the input (0 gap; its 16px line height
+   carries the space, so a labelled field is 44px tall) and is 13px/16px/700
+   (Foundations: Widespread, 94% of 482 labels on 56 pages).
+   Edited fields get a blue tint, invalid a yellow tint.
    -------------------------------------------------------------------------- */
 .vp-field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0;
   min-width: 0;
 }
 .vp-field__label {
-  font-size: 1.2rem;
+  font-size: 1.3rem;
+  line-height: 1.6rem;
+  font-weight: 700;
   color: var(--color-field-label);
 }
 .vp-field__label .req {
@@ -157,28 +179,35 @@
 .vp-field select,
 .vp-field textarea {
   height: 28px;
-  padding: 0 8px;
+  padding: 0 6px;
   border: 1px solid var(--color-field-border);
-  border-radius: var(--border-radius-input, 4px);
+  border-radius: 4px;
   background: var(--color-field-bg);
   color: var(--color-field-text);
   font-family: var(--font-base);
   font-size: 1.4rem;
+  line-height: 1.6rem;
   outline: 0;
   width: 100%;
 }
 .vp-field textarea {
   height: auto;
   min-height: 64px;
-  padding: 6px 8px;
+  padding: 6px;
   resize: vertical;
 }
 .vp-field input:hover,
 .vp-field select:hover,
 .vp-field textarea:hover { border-color: var(--color-field-border-hover); }
+/* Focus: border change plus the product's --shadow-focus ring (the product
+   defines that ring for checkboxes only; applying it to fields is a kit choice
+   so keyboard focus is not border-colour alone). */
 .vp-field input:focus,
 .vp-field select:focus,
-.vp-field textarea:focus { border-color: var(--color-element-border-selected, #4C92D9); }
+.vp-field textarea:focus {
+  border-color: var(--color-element-border-selected);
+  box-shadow: var(--shadow-focus);
+}
 
 .vp-field.is-edited input,
 .vp-field.is-edited select,
@@ -204,10 +233,12 @@
 }
 .vp-field__error {
   font-size: 1.2rem;
+  line-height: 1.6rem;
   color: var(--color-field-border-invalid);
 }
 .vp-field__help {
   font-size: 1.2rem;
+  line-height: 1.6rem;
   color: var(--color-banner-text);
 }
 
@@ -221,27 +252,29 @@
   min-width: 0;
 }
 .vp-dfield__label {
-  font-size: 1.3rem;   /* measured: 13px/600 */
-  font-weight: 600;
+  font-size: 1.3rem;   /* Foundations: 13px/16px/700 (same .core-label as editable fields) */
+  line-height: 1.6rem;
+  font-weight: 700;
   color: var(--color-field-label);
-  margin-bottom: 2px;
 }
 .vp-dfield__value {
-  font-size: 1.4rem;
+  font-size: 1.4rem;   /* read-only values are Mixed in the product: 14/16 (62%) or 13/17 */
+  line-height: 2rem;
   color: var(--color-base-text);
   overflow-wrap: break-word;
 }
 .vp-dfield__value a { color: var(--color-link-text); }
 .vp-dfield__value.is-empty { color: var(--color-field-text-disabled); }
 
-/* Section header (Pattern 6) — measured: 15px/400 #555, chevron before the
+/* Section header (Pattern 6) — measured: 15px/400 (line 18) #555, chevron before the
    label when collapsible, and the horizontal rule starts AFTER the label
    and fills the remaining width. */
 .vp-section-title {
   font-size: 1.5rem;
+  line-height: 1.8rem;
   font-weight: 400;
-  color: #555555;
-  margin: 8px 0 14px;
+  color: var(--color-title-header-text);   /* #555 light, #ddd dark */
+  margin: 8px 0 15px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -261,11 +294,14 @@
   margin-right: -4px;
 }
 
-/* form grid: responsive label-above field layout */
+/* form grid: responsive label-above field layout. KIT-ONLY layout: the product
+   has no form grid (it uses percentage flex-N classes, Bootstrap columns and
+   per-screen spacing; Foundations §4.4, §6.2). 15px is the product's dialog
+   field step and column margin. */
 .vp-form-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 14px 20px;
+  gap: 15px;
 }
 .vp-form-grid .span-2 { grid-column: span 2; }
 .vp-form-grid .span-full { grid-column: 1 / -1; }
@@ -281,10 +317,60 @@
   font-size: 1.4rem;
   color: var(--color-field-text);
 }
-.vp-check input[type="checkbox"],
-.vp-check input[type="radio"] {
+/* Checkbox — drawn like the Harmony product checkbox (.checkbox-icon): 16x16,
+   2px radius, 1px border, check glyph from the Harmony icon font. Uses only
+   tokens the Harmony skin uses (the --color-checkbox-inset/default/focus/
+   locked/tick tokens belong to the Legacy skin). Glyph size is not set by the
+   product rule, so it inherits the label's font size. */
+.vp-check input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: none;
   width: 16px;
   height: 16px;
+  margin: 0;
+  border: 1px solid var(--color-checkbox-border);
+  border-radius: 2px;
+  background: var(--color-checkbox-bg);
+  line-height: 1;
+  cursor: pointer;
+}
+.vp-check input[type="checkbox"]:checked,
+.vp-check input[type="checkbox"]:indeterminate {
+  border-color: var(--color-checkbox-border-selected);
+  background: var(--color-checkbox-bg-selected);
+}
+.vp-check input[type="checkbox"]:checked::before,
+.vp-check input[type="checkbox"]:indeterminate::before {
+  content: var(--icon-check);
+  position: absolute;
+  inset: -1px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-family);
+  font-size: 1.4rem;
+  color: var(--color-checkbox-icon);
+}
+.vp-check input[type="checkbox"]:indeterminate::before { content: var(--icon-minus); }
+.vp-check input[type="checkbox"]:focus-visible {
+  outline: 0;
+  border-color: var(--color-checkbox-border-selected);
+  box-shadow: var(--shadow-focus);
+}
+.vp-check input[type="checkbox"]:disabled {
+  border-color: var(--color-checkbox-border-disabled);
+  background: var(--color-checkbox-bg-disabled);
+  cursor: default;
+}
+.vp-check input[type="checkbox"]:disabled::before { color: var(--color-checkbox-icon-disabled); }
+
+/* Radio — 13x13 (Foundations: Consistent, limited evidence, 22 radios on 2
+   pages). Native control with the product's selected colour. */
+.vp-check input[type="radio"] {
+  flex: none;
+  width: 13px;
+  height: 13px;
   margin: 0;
   accent-color: var(--color-checkbox-bg-selected);
   cursor: pointer;
@@ -345,7 +431,7 @@
   height: 24px;
   padding: 0 8px;
   line-height: 24px;
-  border-radius: var(--border-radius-tab, 4px);
+  border-radius: 4px;
   font-family: var(--font-base);
   font-size: 1.2rem;
   color: var(--color-tab-text);
@@ -360,6 +446,7 @@
   color: var(--color-tab-text-selected);
 }
 .vp-tab.is-invalid { color: var(--color-tab-text-invalid); }
+.vp-tab:focus-visible { outline: 2px solid var(--color-element-border-selected); outline-offset: 1px; }
 
 /* --------------------------------------------------------------------------
    Data grid — header #f3f3f3, 1px #D1D1D1 cell borders, hover #f0ffff,
@@ -370,13 +457,13 @@
 .vp-grid-wrap {
   background: var(--color-grid-body-bg, #F9F9F9);
   border: 1px solid var(--color-grid-border);
-  border-radius: var(--border-radius-tile, 8px);
+  border-radius: 8px;
   overflow: auto;
 }
 .vp-grid {
   width: 100%;
   border-collapse: collapse;
-  font-size: 1.3rem;
+  font-size: 1.4rem;       /* Foundations: grid cell 14px/normal/400 */
 }
 /* measured: 36px tall, uppercase labels, no right border between columns */
 .vp-grid th {
@@ -385,7 +472,8 @@
   height: 36px;
   background: var(--color-grid-header-bg);
   color: var(--color-grid-column-header-text);
-  font-size: 1.3rem;
+  font-size: 1.3rem;       /* Foundations: grid header 13px/14px/600 */
+  line-height: 1.4rem;
   font-weight: 600;
   text-align: left;
   text-transform: uppercase;
@@ -409,23 +497,30 @@
   border-right: 1px solid var(--color-grid-cell-border);
   color: var(--color-list-item-text);
   background: var(--color-grid-bg);
+  line-height: normal;     /* as the product: row height comes from padding + font metrics (31) or content (33) */
   white-space: nowrap;
 }
 .vp-grid td:last-child { border-right: 0; }
 .vp-grid tbody tr:hover td { background: var(--color-grid-bg-hover); }
 .vp-grid tbody tr.is-selected td { background: var(--color-grid-bg-selected); }
-.vp-grid td.num { text-align: right; font-variant-numeric: tabular-nums; }
+/* Lexend has no tabular figures (Foundations §3.6): digits right-align by total
+   width, not digit by digit — same as the product. */
+.vp-grid td.num { text-align: right; }
+/* totals row: 14px/16px/700, height 34, padding 7 10 8 10 (Foundations §5.2) */
 .vp-grid tfoot td {
+  height: 34px;
+  padding: 7px 10px 8px;
   background: var(--color-grid-header-bg);
-  font-weight: 600;
+  font-weight: 700;
+  line-height: 1.6rem;
   border-top: 2px solid var(--color-grid-border);
 }
 
 /* Per-column filter row (second <tr> in <thead>, toggled with a toolbar button).
-   measured: 34px tall, inputs 29px, operator column 33px,
-   border color: --color-grid-border-filter-row */
+   measured: inputs 29px, operator column 33px; row renders 35px across the audit
+   pages (34px CSS height + 1px border), border color: --color-grid-border-filter-row */
 .vp-grid thead tr.vp-filter-row th {
-  height: 34px;
+  height: 35px;
   padding: 2px 0;
   background: var(--color-grid-header-bg);
   border-bottom: 1px solid var(--color-grid-border-filter-row);
@@ -458,7 +553,7 @@
 .vp-grid-section {
   background: var(--color-base-bg);
   border: 1px solid var(--color-app-nav-border);
-  border-radius: var(--border-radius-tile, 8px);
+  border-radius: 8px;
   overflow: hidden;
 }
 .vp-grid-section__header {
@@ -469,8 +564,9 @@
   border-bottom: 1px solid var(--color-app-nav-border);
 }
 .vp-grid-section__title {
-  font-size: 1.4rem;
-  font-weight: 700;
+  font-size: 1.6rem;       /* Foundations: grid card title 16px/16px/600 */
+  line-height: 1.6rem;
+  font-weight: 600;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -489,7 +585,7 @@
 }
 /* row-level affordances shown on hover */
 .vp-grid tbody tr .row-menu,
-.vp-grid tbody tr .drag-handle { visibility: hidden; border: 0; background: transparent; cursor: pointer; color: var(--color-icon); }
+.vp-grid tbody tr .drag-handle { visibility: hidden; border: 0; background: transparent; cursor: pointer; color: var(--color-icon); height: 20px; padding: 0 4px; line-height: 20px; }
 .vp-grid tbody tr:hover .row-menu,
 .vp-grid tbody tr:hover .drag-handle { visibility: visible; }
 
@@ -498,19 +594,19 @@
    Opens from the hub-toolbar Filter button. Left: Saved Searches (Quick Find,
    system + My + Shared searches, "+ New Search"). Right: "Find in list" live
    record search with checkbox rows and a Select All mini-button.
-   Measured from live product 09/2026: 615×442, r4, shadow 0 4px 8px .25;
+   Measured from live product 09/2026: 615×442, r4, shadow = --shadow-dialog;
    left panel 250px; items 12px; Select All = 24px primary pill, 10px font.
    Toggle with data-vp-flyout="id" (adds .is-open).
    -------------------------------------------------------------------------- */
 .vp-filter-popup {
   display: none;
   position: absolute;
-  z-index: 30;
+  z-index: 60;            /* above dialogs (50) so popups opened inside a dialog stay visible */
   width: 615px;
   height: 442px;
   background: var(--color-menu-bg);
   border-radius: 4px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-dialog);
   font-size: 1.2rem;
 }
 .vp-filter-popup.is-open { display: flex; }
@@ -613,6 +709,40 @@
 }
 
 /* --------------------------------------------------------------------------
+   Grid toolbar pill ("Email", "Print" above a grid) — Foundations: 23px tall,
+   12px/15px/400, padding 3px 12px, radius 12 (Widespread: 203 elements, 11
+   pages). Colours use the --color-action-menu-grid-item-* tokens (chosen by
+   name, not traced to the product rule — verify against a live grid).
+   -------------------------------------------------------------------------- */
+.vp-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 23px;
+  padding: 3px 12px;
+  border: 1px solid var(--color-action-menu-grid-item-border);
+  border-radius: 12px;
+  background: var(--color-action-menu-grid-item-bg);
+  color: var(--color-action-menu-grid-item-text);
+  font-family: var(--font-base);
+  font-size: 1.2rem;
+  line-height: 1.5rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.vp-pill:hover {
+  background: var(--color-action-menu-grid-item-bg-hover);
+  color: var(--color-action-menu-grid-item-text-hover);
+}
+.vp-pill:disabled,
+.vp-pill.is-disabled {
+  background: var(--color-action-menu-grid-item-bg-disabled);
+  border-color: var(--color-action-menu-grid-item-border-disabled);
+  color: var(--color-action-menu-grid-item-text-disabled);
+  cursor: default;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
    Info Bubble (Pattern 9) — small anchored popover card with a tail.
    Record-reference mode (linked record names) or informational mode (ⓘ).
    Position it relative to its trigger in the mockup.
@@ -623,9 +753,9 @@
   background: var(--color-dialog-bg);
   border: 1px solid var(--color-dialog-arrow-border);
   border-radius: 8px;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+  filter: var(--shadow-popup);   /* product popups/tooltips use a drop-shadow filter, not box-shadow */
   padding: 12px 14px;
-  z-index: 35;
+  z-index: 65;
   font-size: 1.3rem;
 }
 .vp-bubble::before {
@@ -684,9 +814,9 @@
   align-items: center;
   gap: 6px;
   height: 28px;
-  padding: 0 8px;
+  padding: 0 6px;
   border: 1px solid var(--color-field-border);
-  border-radius: var(--border-radius-input, 4px);
+  border-radius: 4px;
   background: var(--color-field-bg);
   color: var(--color-icon);
 }
@@ -785,7 +915,8 @@
 .vp-chip--submitted { background: var(--color-approval-center-submitted-bg); }
 
 /* --------------------------------------------------------------------------
-   Dialog / modal — 16px radius per product --border-radius-dialog
+   Dialog / modal — 4px radius (Foundations: Widespread, 6 dialogs). No dialog
+   radius token exists in the product.
    -------------------------------------------------------------------------- */
 .vp-overlay {
   position: fixed;
@@ -794,10 +925,10 @@
   opacity: var(--color-dialog-overlay-opacity, 0.1);
   z-index: 40;
 }
-/* measured from live product 09/2026: r4 (the 16px --border-radius-dialog
-   token is NOT what shipped dialogs use), gray 40px title bar, shadow
-   0 4px 8px .25, footer pair anchored bottom-right (primary still left
-   of Cancel within the pair). */
+/* measured from live product 09/2026 and the Foundations audit: r4, gray 40px
+   title bar, shadow --shadow-dialog (0 4px 8px .25), 60px footer with 0 18
+   padding, footer pair anchored bottom-right (primary still left of Cancel
+   within the pair). */
 .vp-dialog {
   position: fixed;
   top: 50%;
@@ -811,7 +942,7 @@
   background: var(--color-dialog-bg);
   border: 1px solid var(--color-dialog-border);
   border-radius: 4px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-dialog);
   z-index: 50;
 }
 .vp-dialog__header {
@@ -826,9 +957,10 @@
   border-radius: 4px 4px 0 0;
 }
 .vp-dialog__title {
-  font-size: 1.8rem;    /* measured: 18px/600 #555 */
+  font-size: 1.8rem;    /* Foundations: 18px/21px/600 */
+  line-height: 2.1rem;
   font-weight: 600;
-  color: #555555;
+  color: var(--color-title-header-text);   /* #555 light, #ddd dark */
 }
 .vp-dialog__close { margin-left: auto; }
 .vp-dialog__body {
@@ -840,9 +972,12 @@
    Measured: the pair is anchored to the dialog's bottom-RIGHT. */
 .vp-dialog__footer {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
   gap: 8px;
-  padding: 12px 18px;
+  flex: none;
+  height: 60px;          /* Foundations: .dialog-buttons 60px, padding 0 18 */
+  padding: 0 18px;
   border-top: 1px solid var(--color-dialog-header-border);
 }
 
@@ -879,9 +1014,9 @@
   padding: 4px;
   background: var(--color-menu-bg);
   border: 1px solid var(--color-menu-border);
-  border-radius: var(--border-radius-popup, 4px);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
-  z-index: 30;
+  border-radius: 4px;
+  filter: var(--shadow-popup);   /* product popup frame uses a drop-shadow filter */
+  z-index: 60;                   /* above dialogs (50): menus opened inside a dialog stay visible */
 }
 .vp-menu__item {
   display: flex;
@@ -913,7 +1048,7 @@
   align-items: center;
   gap: 10px;
   padding: 8px 14px;
-  border-radius: var(--border-radius-tile, 8px);
+  border-radius: 8px;
   border: 1px solid;
   font-size: 1.3rem;
 }
@@ -946,7 +1081,7 @@
 .vp-widget {
   background: var(--color-dashboard-dashpart-bg);
   border: 1px solid var(--color-grid-border);
-  border-radius: var(--border-radius-tile, 8px);
+  border-radius: 8px;
   overflow: hidden;
 }
 .vp-widget__header {
@@ -987,3 +1122,66 @@
 
 .vp-widget--fill { height: 440px; }
 .vp-grid tr.is-totals td:first-child { padding-left: 34px; }
+
+/* --------------------------------------------------------------------------
+   Sub-section title — group heading in menus and lists.
+   Foundations: 12px/20px/700 (Consistent, limited evidence: Icons page only).
+   -------------------------------------------------------------------------- */
+.vp-subsection-title {
+  font-size: 1.2rem;
+  line-height: 2rem;
+  font-weight: 700;
+  color: var(--color-base-text);
+}
+
+/* --------------------------------------------------------------------------
+   Drawer — side panel (e.g. the Dela pane). Foundations: 40px title bar with
+   padding 0 16, radius 8, shadow --shadow-dialog, 540px wide in the shell.
+   Only that structure was audited; placement and open/close behaviour were
+   not, so position it in your mockup (e.g. position:absolute; right/top).
+   -------------------------------------------------------------------------- */
+.vp-drawer {
+  display: flex;
+  flex-direction: column;
+  width: 540px;
+  max-width: 100%;
+  background: var(--color-dialog-bg);
+  border-radius: 8px;
+  box-shadow: var(--shadow-dialog);
+  overflow: hidden;
+  z-index: 50;
+}
+.vp-drawer__title-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  height: 40px;
+  padding: 0 16px;
+  background: var(--color-dialog-header-bg);
+  border-bottom: 1px solid var(--color-dialog-header-border);
+}
+.vp-drawer__title {
+  font-size: 1.8rem;
+  line-height: 2.1rem;
+  font-weight: 600;
+  color: var(--color-title-header-text);
+}
+.vp-drawer__content { padding: 24px 16px 8px; overflow-y: auto; }
+
+/* --------------------------------------------------------------------------
+   Keyboard focus. The product defines a focus ring (--shadow-focus) for
+   checkboxes only and suppresses outlines elsewhere (37 `outline: none`).
+   The kit keeps a visible ring on every interactive control (KIT choice:
+   WCAG 2.4.7). The ring uses the product's selected-border colour.
+   -------------------------------------------------------------------------- */
+.vp-btn:focus-visible,
+.vp-pill:focus-visible,
+.vp-menu__item:focus-visible,
+.vp-filter-popup__item:focus-visible {
+  outline: 2px solid var(--color-element-border-selected);
+  outline-offset: 1px;
+}
+.vp-toggle input:focus-visible + .vp-toggle__track {
+  box-shadow: var(--shadow-focus);
+}

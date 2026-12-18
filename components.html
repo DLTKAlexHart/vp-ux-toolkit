@@ -4,8 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VP Kit — Component Gallery</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/vp-tokens.css">
 <link rel="stylesheet" href="css/vp-base.css">
 <link rel="stylesheet" href="css/vp-shell.css">
@@ -45,7 +43,7 @@
 
 <div class="demo">
   <h2>Buttons</h2>
-  <span class="classes">.vp-btn · --primary · --add · --text · --icon · --sm · :disabled</span>
+  <span class="classes">.vp-btn · --primary · --add (42px) · --text · --icon · --mini · --sm (kit-only) · .vp-pill (grid toolbar, 23px) · :disabled</span>
   <div class="row">
     <button class="vp-btn vp-btn--primary">Save</button>
     <button class="vp-btn">Cancel</button>
@@ -57,7 +55,12 @@
     <button class="vp-btn" disabled>Disabled</button>
     <button class="vp-btn vp-btn--dela">✦ Dela Actions <svg class="vp-icon vp-icon--sm"><use href="#i-chevron-down"/></svg></button>
   </div>
-  <p class="vp-muted" style="font-size:1.2rem">Convention: in any button pair, the primary action goes LEFT, Cancel goes RIGHT.</p>
+  <div class="row" style="margin-top:12px">
+    <button class="vp-pill">Email</button>
+    <button class="vp-pill">Print</button>
+    <button class="vp-pill" disabled>Export</button>
+  </div>
+  <p class="vp-muted" style="font-size:1.2rem">Convention: in any button pair, the primary action goes LEFT, Cancel goes RIGHT. Standard .vp-btn is 12px/16px, padding 8; buttons inside .vp-action-bar and .vp-record-header__actions use padding 0 10 and 12px/13px.</p>
 </div>
 
 <div class="demo">
@@ -127,7 +130,9 @@
   <h2>Checkbox, radio &amp; toggle</h2>
   <span class="classes">.vp-check · .vp-toggle</span>
   <div class="row">
-    <label class="vp-check"><input type="checkbox" checked> Checkbox</label>
+    <label class="vp-check"><input type="checkbox"> Unchecked</label>
+    <label class="vp-check"><input type="checkbox" checked> Checked</label>
+    <label class="vp-check"><input type="checkbox" checked disabled> Locked</label>
     <label class="vp-check"><input type="radio" name="r" checked> Radio A</label>
     <label class="vp-check"><input type="radio" name="r"> Radio B</label>
     <label class="vp-toggle"><input type="checkbox" checked><span class="vp-toggle__track"></span> Toggle on</label>
@@ -414,6 +419,16 @@
 </div>
 
 <div class="demo">
+  <h2>Sub-section title &amp; drawer</h2>
+  <span class="classes">.vp-subsection-title · .vp-drawer (&gt; __title-bar · __title · __content)</span>
+  <div class="vp-subsection-title">Sub-section title (12px/20px/700)</div>
+  <div class="vp-drawer" style="margin-top:12px">
+    <div class="vp-drawer__title-bar"><div class="vp-drawer__title">Drawer</div></div>
+    <div class="vp-drawer__content">Drawer content. 40px title bar, 8px radius; placement is up to the mockup.</div>
+  </div>
+</div>
+
+<div class="demo">
   <h2>Core color tokens</h2>
   <span class="classes">from css/vp-tokens.css — extracted from the built product</span>
   <div class="swatches">
@@ -440,7 +455,7 @@
     <button class="vp-btn vp-btn--icon vp-dialog__close" data-vp-close><svg class="vp-icon"><use href="#i-x"/></svg></button>
   </div>
   <div class="vp-dialog__body">
-    <p>Dialog body content. Note: shipped dialogs render at <strong>4px radius</strong> — the <code>--border-radius-dialog</code> token says 16px but the built product overrides it (verified in TUNING.md).</p>
+    <p>Dialog body content. Shipped dialogs render at <strong>4px radius</strong> with a 40px title bar and a 60px footer; the product has no dialog radius token.</p>
   </div>
   <!-- VP convention: primary LEFT, Cancel RIGHT -->
   <div class="vp-dialog__footer">

@@ -27,6 +27,16 @@ Key facts:
 sizing, shape, elevation, layering, motion, focus), a generated reference page, and the pipeline that
 regenerates it. Agents: see the "Values with no token" section of CLAUDE.md. Humans: `Foundations/README.md`.
 
+## Foundations alignment (2026-12-17)
+
+Kit CSS aligned to the Foundations audit; details in `docs/TUNING.md` and
+`Foundations/analysis/vp-kit-gap-report.md`. Key changes: tokens regenerated from the
+Dec 13 build with the cascade resolved (`body` + `body.harmony`; extractor fixed), Lexend
+bundled (`fonts/Lexend-Variable.woff2`, Google Fonts links removed), field labels 13/700,
+fixed-pixel line heights, nav radius 8, workspace card 6px/22px, shadow tokens, menus above
+dialogs, new `.vp-pill`, `.vp-subsection-title`, `.vp-drawer`. Not built: tooltip/popup frame
+(`vp-popup`), column filter operator, density modes (the product has none).
+
 ## Next up
 
 - Pinned nav menu (expanded state): verify the full item list and "Unpin Menu" header against the live product pinned view — screenshots captured, deeper pass pending

@@ -1,7 +1,9 @@
 # Fonts
 
-Templates load **Lexend** from Google Fonts (the product's UI font); offline,
-the product fallback stack (tahoma, calibri, trebuchet ms) applies.
+**Lexend** (the product's UI font) is bundled as `Lexend-Variable.woff2` and loaded by
+`css/vp-base.css`, so mockups render with the product's real metrics offline. If it fails
+to load, the product fallback stack (tahoma, calibri, trebuchet ms) applies and line
+heights that depend on `normal` will differ by up to 1px.
 
 Optional: to use the product's **Harmony icon font** (instead of the kit's SVG
 sprite), copy `Harmony.woff2` from the product repo (`fonts/` next to the

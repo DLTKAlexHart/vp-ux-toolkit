@@ -13,9 +13,12 @@ what customers actually see today.
    not just dashboards), plus `js/vp-icons.js` and `js/vp-kit.js` (both `defer`).
    Use relative paths. Optionally add `js/vp-nav.js` to render the nav and utility rail
    from JS arrays instead of hand-coding the markup.
-2. **Never hardcode colors, radii, or fonts.** Use the CSS custom properties from
-   `css/vp-tokens.css` (e.g. `var(--color-button-bg-primary)`). They were extracted
-   from the real product stylesheet — treat them as ground truth.
+2. **Never hardcode colors, fonts or shadows.** Use the CSS custom properties from
+   `css/vp-tokens.css` (e.g. `var(--color-button-bg-primary)`, `var(--shadow-dialog)`).
+   They were extracted from the real product stylesheet — treat them as ground truth.
+   Radii, spacing, type sizes and heights are **not** product tokens (only
+   `--border-radius-button` is): use the literal values in the key facts below and in
+   the Foundations reference, and don't invent `--border-radius-*` variables.
 3. **Copy markup patterns** from `templates/*.html` and `components.html` rather than
    inventing new structures. Class reference: `docs/COMPONENTS.md`.
 4. **Start new pages from a template.** For a record/detail screen copy
@@ -36,8 +39,10 @@ what customers actually see today.
 7. **Dark mode** works automatically: set `data-theme="dark"` on `<html>`
    (there's a toggle wired to `data-vp-theme-toggle`). Don't write custom dark styles;
    the tokens handle it.
-8. **Typography:** `html` is `font-size: 62.5%`, so 1rem = 10px. Body text is 1.4rem
-   Lexend. Don't change the root font size.
+8. **Typography:** `html` is `font-size: 62.5%`, so 1rem = 10px. Body text is 14px/20px
+   Lexend (bundled in `fonts/`, loaded by `vp-base.css`; no Google Fonts link needed).
+   Line heights are fixed pixels, not ratios: 14/20 body, 12/16 buttons, 13/16 labels,
+   18/20 titles. Don't change the root font size.
 9. **No frameworks, no build step.** Plain HTML/CSS/vanilla JS only. Pages must work
    when opened directly from disk.
 
@@ -82,35 +87,54 @@ what customers actually see today.
 
 ## Key visual facts (measured from the live product — see docs/TUNING.md)
 
+- Primary blue `#4C92D9` (`--color-button-bg-primary`), secondary buttons are white
+  with `#3A70A6` text/border. Standard buttons (`.vp-btn`): 32px tall, 12px/16px,
+  8px padding, 8px radius. Record-header and action-bar actions: 32px, 12px/13px,
+  0 10px padding. The hub-toolbar `+ New` button is 42px tall (14px/18px/500, 0 14px).
+  Grid toolbar actions are `.vp-pill` (23px, radius 12).
 - Primary blue `#2A78C6` (`--color-button-bg-primary`), secondary buttons are white
   with `#3A70A6` text/border. Action buttons: 32px tall, 12px font, 0 10px padding,
   8px radius. The hub-toolbar `+ New` button is larger (14px font, 10px/14px padding).
 - Dela Actions button: gradient `119deg #8A33C2 → #423FE2`, white text (`.vp-btn--dela`).
 - Tabs: 24px tall, 12px font, 0 8px padding, 4px radius; selected = solid blue pill.
-- Record name: 22px/500 `#555`; last-modified line 13px/500; field labels and grid
-  headers 13px/600 `#4d4d4d`.
-- Inputs are 28px tall, 4px radius, `#b4b4b4` border. Edited fields get a blue tint
-  (`.is-edited`), invalid a yellow tint (`.is-invalid`).
+- Record name: 22px/26px/500 `#555`; last-modified line 13px/500. **Field labels are
+  13px/16px/700**; grid headers 13px/14px/600 (`#4d4d4d`).
+- Inputs are 28px tall, 4px radius, 0 6px padding, `#b4b4b4` border. The label sits
+  directly on the input (no gap; a labelled field is 44px tall). Edited fields get a
+  blue tint (`.is-edited`), invalid a yellow tint (`.is-invalid`).
 - Top banner is 44px (`--banner-height`); left nav is a 52px white icon rail
   (`--nav-menu-width`); nav items are 42×32px with 8px radius; selected = primary blue bg, white icon.
-- Hub content sits in a white record card (`.vp-record-card`) with a blue top line
-  (`--color-application-top-line`) and rounded top corners, inset ~8px from the edges.
-- Record sidebar: 200px wide; 150×150 image with 20px radius (`--border-radius-hub-image`).
+- Hub content sits in a white record card (`.vp-record-card`) with a 6px blue top line
+  (`--color-application-top-line`) and 22px top corners (the product's workspace card;
+  the dashboard card is the same), inset ~8px from the edges. No shadow.
+- Record sidebar: 200px wide; 150×150 image with 20px radius.
 - Grid: `#f3f3f3` header, `#D1D1D1` cell borders, hover `#f0ffff`, selected `#D9EBF2`;
   empty grids: 14px normal (not italic) `#a7a7a7`.
-- Dialogs: 4px radius (NOT the 16px token), gray 40px title bar (#e5e5e5) with
-  18px/600 title, shadow 0 4px 8px; footer pair anchored bottom-right with the
-  primary button left of Cancel. Required-empty fields show the yellow tint.
+- Dialogs: 4px radius (no dialog radius token exists), gray 40px title bar (#e5e5e5) with
+  18px/21px/600 title (`--color-title-header-text`), `--shadow-dialog`, 60px footer
+  (padding 0 18) with the pair anchored bottom-right, primary button left of Cancel. Required-empty fields show the yellow tint.
 - Page background `#F9FAFC`; non-hub content sits in white panels (`.vp-panel`).
 - Status colors: positive `#5cae30`, negative `#c41f1f`, info `#4287ed`,
   attention `#fcaa32`, neutral `#c4c4c4` (`--vp-status-color-*`).
+
+- Shadows: dialog and filter popup `--shadow-dialog`; pinned/floating nav
+  `--shadow-nav-toolbar`; right-hand utility rail `--shadow-side-toolbar`; menus and
+  info bubbles `filter: var(--shadow-popup)`. Don't write literal `box-shadow` values.
+- Layers: nav 10, flyout 15, banner 20, overlay 40, dialog 50, menus/popups 60, bubble 65
+  (menus must sit above dialogs).
+- **Kit-only conventions (not product values):** `.vp-btn--sm` (26px), `.vp-form-grid`
+  (responsive 15px grid; the product has no form grid), SVG sprite icons, the keyboard
+  focus ring. The product defines `--shadow-focus` for checkboxes only.
+- Numerals: Lexend has no tabular figures, so money columns don't align digit by digit
+  — same as the product. Don't add `tabular-nums`.
 
 ## Interactivity available (js/vp-kit.js)
 
 - Tabs: `data-vp-tab="panelId"` on `.vp-tab` toggles panels by id.
 - Dialogs: `data-vp-open="dialogId"` / `data-vp-close`; Escape and overlay click close.
 - Nav flyout: `data-vp-flyout="flyoutId"` toggles `.is-open`.
-- Theme: `data-vp-theme-toggle`.
+- Theme: `data-vp-theme-toggle`. The kit sets `data-theme` on `<html>` (the product
+  uses `<body>`); `data-theme="system"` follows the OS.
 For anything beyond this, write minimal vanilla JS in the page.
 
 ## Values with no token (spacing, type sizes, control heights)

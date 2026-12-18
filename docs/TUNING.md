@@ -16,7 +16,7 @@ Environment: vantagepointqe3 / Vantagepoint 2026.4, Firms hub record, 09/02/2026
 | Tabs | h 24px, font 12px, pad 0 8px, radius 4px, **uppercase**, active bg #2A78C6 | ✅ `.vp-tab` (uppercase+letter-spacing added 09/10) |
 | Record name | 22px / 500 / #555 | ✅ |
 | Last-modified line | 13px / 500 / #555 | ✅ |
-| Field group labels / grid headers | 13px / 600 / #4d4d4d | ✅ |
+| Field labels | 13px / 16px / **700** (Foundations audit: 94% of 482 labels, 56 pages). Grid headers: 13px / 14px / 600 | ✅ labels corrected 2026-12-17 (were 12px/400 and 13px/600) |
 | Module label (hub toolbar) | 18px / 600 / #5A6170 | ✅ token |
 | Find input | radius 4px, border #b4b4b4 | ✅ |
 | Record sidebar | ~201px wide, white | ✅ 200px |
@@ -63,15 +63,16 @@ Materials…) that vary by role/config.
 
 | Element | Measured | Kit |
 |---|---|---|
-| Dialog | radius **4px** (not the 16px token), border 1px #ccc, shadow 0 4px 8px rgba(0,0,0,.25), white | ✅ `.vp-dialog` |
+| Dialog | radius **4px**, border 1px #ccc, shadow 0 4px 8px rgba(0,0,0,.25), white | ✅ `.vp-dialog` |
 | Title bar | 40px, bg #e5e5e5 (`--color-dialog-header-bg`), bottom border #dadada, pad 0 12px | ✅ |
 | Title text | 18px/600 #555; ? and × icons right | ✅ |
 | Footer buttons | pair anchored bottom-RIGHT; primary LEFT of Cancel; 32px/12px/r8 | ✅ |
 | Disabled primary | bg #E0E4EB, text #BFC6D4 (matches tokens) | ✅ |
 | Body | can contain a full Named Grid Section (title + icon toolbar + filter row) | ✅ compose |
 
-Note: `--border-radius-dialog: 16px` exists in the tokens but shipped dialogs
-render at 4px — ground truth is the built product.
+Note: there is no dialog radius token in the product build (an earlier version of
+this note cited a 16px `--border-radius-dialog`; it is not in the stylesheet).
+Shipped dialogs render at 4px — ground truth is the built product.
 
 Also verified on the Activities form dialog (same page): identical chrome
 (gray title bar, 4px radius, ?/× right); Save (primary) left of Cancel,
@@ -133,6 +134,35 @@ Notes: Filter row inputs in the product have an operator dropdown (33px wide) to
 Notes: The product nav uses a single DOM element that expands in place (class `closed`
 toggled to open the pinned menu), shifting content right. The kit uses a separate
 `vp-nav-flyout` overlay — reads identically in static mockups, but doesn't push content.
+
+## Aligned with the Foundations audit — 2026-12-17
+
+Measured values from `Foundations/reference/data.json` (57 saved pages, stylesheet md5
+`4d17b25f…`) applied to the kit; the full list of gaps and fixes is in
+`Foundations/analysis/vp-kit-gap-report.md`. Re-measured in headless Chrome after the change.
+
+| Element | Product (audit) | Kit now |
+|---|---|---|
+| Field label | 13/16/700; label sits on input (0 gap) → 44px field | ✅ |
+| Input | 28px, 14/16, padding 0 6 | ✅ |
+| Standard button | 32px, 12/16, padding 8, r8 | ✅ `.vp-btn` |
+| Record / action-bar action | 32px, 12/13, padding 0 10 | ✅ scoped overrides |
+| Page add | 42px, 14/18/500 | ✅ `.vp-btn--add` |
+| Grid toolbar pill | 23px, 12/15, padding 3 12, r12 | ✅ `.vp-pill` (new; colours from `--color-action-menu-grid-item-*`, not traced to the product rule) |
+| Grid cell / header | 14/normal/400; 13/14/600 | ✅ |
+| Totals row | 14/16/700, 34px, padding 7 10 8 | ✅ (plain `tfoot`; dashboard `.is-totals` keeps its measured style) |
+| Filter row | 35px rendered | ✅ |
+| Grid card title | 16/16/600 | ✅ `.vp-grid-section__title` |
+| Dialog | title 18/21/600, footer 60px / 0 18 | ✅ |
+| Nav item radius | 8 | ✅ (was 12) |
+| Workspace card | 6px top line, 22px radius, no shadow | ✅ record + dashboard cards |
+| Application header | 66px | ✅ (was 64) |
+| Radio | 13px | ✅ (was 16) |
+| Shadows | tokens: dialog, nav-toolbar, side-toolbar, popup | ✅ no literal shadows left |
+| Layers | menus above dialogs | ✅ menus/popups 60, dialog 50 |
+
+Kit-only (not product values): `.vp-btn--sm` 26px, `.vp-form-grid` (15px gap), SVG sprite
+icons, the `:focus-visible` ring, the drawer's placement.
 
 ## Not yet verified
 

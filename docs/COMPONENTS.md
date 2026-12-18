@@ -454,8 +454,13 @@ Live example: `templates/list-view.html` (click the filter button).
 <button class="vp-btn vp-btn--add"><svg class="vp-icon vp-icon--sm"><use href="#i-plus"/></svg> New</button>
 <button class="vp-btn vp-btn--text">Text</button>
 <button class="vp-btn vp-btn--icon"><svg class="vp-icon"><use href="#i-pencil"/></svg></button>
-<button class="vp-btn vp-btn--sm">Small</button>
+<button class="vp-btn vp-btn--sm">Small</button>   <!-- KIT-ONLY 26px size; the product has none -->
+<button class="vp-pill">Email</button>              <!-- grid toolbar action: 23px, radius 12 -->
 ```
+
+Sizes (Foundations audit): standard `.vp-btn` 32px, 12px/16px, padding 8, radius 8.
+Buttons inside `.vp-action-bar` and `.vp-record-header__actions` are 32px, 12px/13px,
+padding 0 10. `.vp-btn--add` (page add) is 42px, 14px/18px/500, padding 0 14.
 
 ## Action bar
 
@@ -505,7 +510,8 @@ Lay fields out with `.vp-form-grid` (auto-fill 220px columns); span with
 ## Checkbox / radio / toggle
 
 ```html
-<label class="vp-check"><input type="checkbox" checked> Label</label>
+<label class="vp-check"><input type="checkbox" checked> Label</label>   <!-- 16px, drawn like the Harmony checkbox; :disabled = locked -->
+<label class="vp-check"><input type="radio" name="r" checked> Label</label>   <!-- 13px -->
 <label class="vp-toggle"><input type="checkbox" checked><span class="vp-toggle__track"></span> Label</label>
 ```
 
@@ -676,6 +682,10 @@ Position it yourself (absolute, relative to its trigger).
 <div class="vp-kv"><span class="vp-kv__label">Label</span><span class="vp-kv__value">Value</span></div>
 <div class="vp-search"><svg class="vp-icon vp-icon--sm"><use href="#i-search"/></svg><input placeholder="Quick find"></div>
 ```
+
+Also: `.vp-subsection-title` (12px/20px/700 group heading) and `.vp-drawer`
+(`__title-bar`, `__title`, `__content`; 540px side panel, 40px title bar, 8px radius —
+only that structure was audited, so position it yourself).
 
 Utilities: `.vp-row`, `.vp-stack`, `.vp-spacer`, `.vp-divider`, `.vp-muted`,
 `.vp-truncate`, `[hidden]`.

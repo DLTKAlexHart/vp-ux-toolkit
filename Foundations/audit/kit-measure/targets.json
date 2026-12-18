@@ -1,0 +1,7 @@
+[
+ ["components.html",[".vp-btn",".vp-btn--add",".vp-btn--mini",".vp-pill",".vp-field input[type=text]",".vp-field__label",".vp-dfield__label",".vp-dfield__value",".vp-field",".vp-tab",".vp-grid th",".vp-grid td",".vp-grid tbody tr",".vp-grid tfoot td",".vp-grid tr.vp-filter-row th",".vp-check input[type=checkbox]",".vp-check input[type=radio]",".vp-section-title",".vp-grid-section__title",".vp-subsection-title",".vp-drawer",".vp-drawer__title-bar",".vp-form-grid",".vp-nav__item",".vp-hicon"]],
+ ["templates/list-view.html",[".vp-banner",".vp-nav__item",".vp-hub-toolbar__module",".vp-btn--add",".vp-grid tbody tr",".vp-banner__search"]],
+ ["templates/hub-record.html",[".vp-record-card",".vp-record-header__name",".vp-record-header__id",".vp-record-header__modified",".vp-record-header__actions .vp-btn",".vp-dfield__label",".vp-section-title"]],
+ ["templates/settings-form.html",[".vp-dialog",".vp-dialog__header",".vp-dialog__title",".vp-dialog__footer",".vp-field",".vp-field__label",".vp-field input[type=text]",".vp-btn"],"document.querySelectorAll('[hidden]').forEach(e=>e.hidden=false)"],
+ ["templates/dashboard-shell.html",[".vp-dash-card",".vp-nav--floating",".vp-utility-rail--floating",".vp-app-header"]]
+]

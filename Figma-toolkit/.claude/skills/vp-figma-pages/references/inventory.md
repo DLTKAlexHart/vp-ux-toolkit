@@ -7,7 +7,7 @@ Generated from the library file on 2026-11-02. Property types: T text, B boolean
 | Component (page) | Properties | Notes |
 |---|---|---|
 | Button (Button) | Label T, Leading icon B, Trailing icon B, Leading icon swap I, Trailing icon swap I, Type V [Default, Primary, Text, Small, Add, Dela, Icon, Mini], State V [Default, Hover, Disabled] | Default 32px, white with blue border. Primary is the main action. Add is the hub `+ New` (36-38px). Small is the section-header `+ Add item`. Icon is 32x32, swap the icon. Dela is the AI action. |
-| Checkbox | Label T, Checked V [false, true] | |
+| Checkbox | Label T, Checked V [false, true], Focus V [false, true] | Focus applies `Shadow/focus` to the box (product applies it to checkboxes). |
 | Radio | Label T, Selected V [false, true] | |
 | Toggle | Label T, On V [false, true] | |
 | Field | Label T, Value T, Required B, Help text B, Help T, Kind V [Text, Select, Textarea, Date], State V [Default, Hover, Focus, Edited, Invalid, Disabled] | 28px input, 220px default width, set FILL in a form grid. Invalid adds the error line. |
@@ -46,7 +46,8 @@ Generated from the library file on 2026-11-02. Property types: T text, B boolean
 | Section title | Title T, Collapsible V [false, true] | The rule goes after the label. |
 | Divider | none | |
 | Page header | none | Breadcrumb, title, Save and Cancel. Edit its text nodes by name: Parent, Current, Title. |
-| Dialog | More link B, Kind V [Form, Confirm] | Form has a title bar and close. Confirm has none. |
+| Dialog | More link B, Kind V [Form, Confirm] | Form has a title bar and close. Confirm has none. Footer is a fixed 60px. |
+| Drawer | none | 540px side panel, 40px title bar, radius 8, `Shadow/dialog`. Title and body are plain text; the content frame is a slot-like auto-layout frame. Placement not audited. |
 | Filter popup | none | Two-panel saved-search popup. |
 
 ## Shell
@@ -82,7 +83,7 @@ search, bell, help, settings, menu, dashboard, folder, users, building, clock, d
 
 ## Styles
 
-Text (apply with a style, never a font size): Heading/ Record name 22, Page title 18, Dialog title 18, H2 16, Section title 15, Panel title 15, Confirm title 15, H3 14, Grid section title 14, H4 13. Body/ Base 14, Value 14 medium, Small 13, Small medium 13, Caption 12, Status 12, Note 11, Caption italic 12. Label/ Field 13, Input 12, Section 13, Sidebar 12, Avatar 11, Micro 10, Key (uppercase) 11, Overline 12, Sort 10. Button/ Default 12, Small 13, Add 14, Mini 10. Tab/Default 12. Grid/ Cell 13, Header 13.
+Text (apply with a style, never a font size): Heading/ Record name 22, Page title 18, Dialog title 18, H2 16, Section title 15, Panel title 15, Confirm title 15, H3 14, Grid section title 14, H4 13. Body/ Base 14, Value 14 medium, Small 13, Small medium 13, Caption 12, Status 12, Note 11, Caption italic 12. Label/ Field 13 (700, lh 16), Sub-section 12, Section 13, Sidebar 12, Avatar 11, Micro 10, Key (uppercase) 11, Overline 12, Sort 10. Button/ Default 12, Action bar 12, Small 13, Add 14, Mini 10. Tab/Default 12. Nav/ Item label 12. Grid/ Cell 13, Header 13.
 Effect: Shadow/ dialog, drop-target, focus, image, nav, nav-toolbar, popup, side-toolbar, tab, thumb, tile, tooltip.
 
 ## Variables (collection: names)
